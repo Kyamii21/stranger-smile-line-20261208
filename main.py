@@ -16,10 +16,13 @@ SENTENCE = (
 
 
 def main() -> None:
+    sentence = SENTENCE.strip()
+    if not 1 <= len(sentence) <= 280:
+        raise ValueError("entry must be 1-280 characters")
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(SENTENCE)
+        f.write(sentence)
 
 
 if __name__ == "__main__":
